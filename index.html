@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación Numérica - Pilar Lizet</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f6fa;
+      color: #2f3640;
+    }
+    header {
+      background: linear-gradient(135deg, #273c75, #192a56);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 1.2em;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #353b48;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #fbc531;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: #dcdde1;
+    }
+    .hero h2 {
+      font-size: 2em;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #273c75;
+    }
+    .exercise {
+      padding: 40px;
+      background: #f0f0f0;
+      text-align: center;
+    }
+    .exercise input {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .exercise button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #273c75;
+      color: white;
+      cursor: pointer;
+    }
+    .exercise button:hover {
+      background: #192a56;
+    }
+    footer {
+      background: #273c75;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Programación Numérica</h1>
+    <p>Pilar Lizet Quenallata Ramos - UNA Puno</p>
+    <p>Facultad de Ingeniería Estadística e Informática</p>
+  </header>
+
+  <nav>
+    <a href="#temas">Temas</a>
+    <a href="#ejercicios">Ejercicios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Bienvenida al sitio web del curso de Programación Numérica</h2>
+    <p>Aquí encontrarás teoría, ejercicios y proyectos interactivos.</p>
+  </section>
+
+  <section id="temas" class="cards">
+    <div class="card">
+      <h3>Métodos de Bisección</h3>
+      <p>Aprende a encontrar raíces de ecuaciones mediante intervalos sucesivos.</p>
+    </div>
+    <div class="card">
+      <h3>Método de Newton-Raphson</h3>
+      <p>Resuelve ecuaciones no lineales con aproximaciones iterativas.</p>
+    </div>
+    <div class="card">
+      <h3>Sistemas de Ecuaciones</h3>
+      <p>Estudia métodos como Gauss-Seidel y Jacobi.</p>
+    </div>
+    <div class="card">
+      <h3>Ecuaciones Diferenciales</h3>
+      <p>Implementa métodos de Euler y Runge-Kutta.</p>
+    </div>
+  </section>
+
+  <section id="ejercicios" class="exercise">
+    <h2>Ejercicio Interactivo</h2>
+    <p>Calcula el valor de una función cuadrática <strong>f(x) = ax² + bx + c</strong></p>
+    <input type="number" id="a" placeholder="a">
+    <input type="number" id="b" placeholder="b">
+    <input type="number" id="c" placeholder="c">
+    <input type="number" id="x" placeholder="x">
+    <button onclick="calcular()">Calcular</button>
+    <p id="resultado"></p>
+  </section>
+
+  <footer id="contacto">
+    <p>&copy; 2025 - Pilar Lizet Quenallata Ramos | UNA Puno</p>
+    <p>Facultad de Ingeniería Estadística e Informática</p>
+  </footer>
+
+  <script>
+    function calcular() {
+      let a = parseFloat(document.getElementById('a').value);
+      let b = parseFloat(document.getElementById('b').value);
+      let c = parseFloat(document.getElementById('c').value);
+      let x = parseFloat(document.getElementById('x').value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(x)) {
+        document.getElementById('resultado').innerText = "⚠️ Por favor ingrese todos los valores.";
+        return;
+      }
+
+      let fx = a * x * x + b * x + c;
+      document.getElementById('resultado').innerText = `f(${x}) = ${fx}`;
+    }
+  </script>
+
+</body>
+</html>
