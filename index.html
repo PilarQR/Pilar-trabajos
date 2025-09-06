@@ -7,47 +7,60 @@
   <style>
     body {
       margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Poppins', sans-serif;
       background: #f5f6fa;
       color: #2f3640;
     }
     header {
-      background: linear-gradient(135deg, #273c75, #192a56);
+      background: linear-gradient(135deg, #1e3799, #0c2461);
       color: white;
-      padding: 20px;
+      padding: 40px 20px;
       text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     }
     header h1 {
       margin: 0;
-      font-size: 2.5em;
+      font-size: 3em;
+      letter-spacing: 2px;
+      font-weight: bold;
     }
     header p {
-      margin: 5px 0 0;
+      margin: 8px 0 0;
       font-size: 1.2em;
     }
     nav {
       display: flex;
       justify-content: center;
-      background: #353b48;
-      padding: 10px;
+      background: #0c2461;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
     nav a {
       color: white;
       text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
+      margin: 0 20px;
+      font-weight: 600;
+      transition: color 0.3s;
     }
     nav a:hover {
       color: #fbc531;
     }
     .hero {
       text-align: center;
-      padding: 60px 20px;
-      background: #dcdde1;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #dcdde1, #f5f6fa);
+      border-bottom: 3px solid #0c2461;
     }
     .hero h2 {
-      font-size: 2em;
+      font-size: 2.5em;
       animation: fadeIn 2s ease-in-out;
+      color: #1e3799;
+    }
+    .hero p {
+      font-size: 1.2em;
+      color: #353b48;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(20px); }
@@ -56,51 +69,78 @@
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      padding: 40px;
+      gap: 25px;
+      padding: 50px;
+      background: #f0f2f5;
     }
     .card {
       background: white;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
     }
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-10px);
+      box-shadow: 0 10px 16px rgba(0,0,0,0.2);
     }
     .card h3 {
       margin-top: 0;
-      color: #273c75;
+      color: #0c2461;
+      font-size: 1.4em;
+    }
+    .card p {
+      color: #444;
     }
     .exercise {
-      padding: 40px;
-      background: #f0f0f0;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #f5f6fa, #dcdde1);
       text-align: center;
+      border-top: 3px solid #0c2461;
+    }
+    .exercise h2 {
+      color: #1e3799;
+      font-size: 2em;
     }
     .exercise input {
-      padding: 10px;
-      margin: 5px;
+      padding: 12px;
+      margin: 8px;
       border-radius: 8px;
       border: 1px solid #ccc;
+      width: 120px;
+      text-align: center;
     }
     .exercise button {
-      padding: 10px 20px;
+      padding: 12px 25px;
       border: none;
-      border-radius: 8px;
-      background: #273c75;
+      border-radius: 10px;
+      background: #1e3799;
       color: white;
+      font-size: 1em;
       cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
     }
     .exercise button:hover {
-      background: #192a56;
+      background: #0c2461;
+      transform: scale(1.05);
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.2em;
+      color: #2f3640;
     }
     footer {
-      background: #273c75;
+      background: #0c2461;
       color: white;
       text-align: center;
-      padding: 20px;
+      padding: 30px;
       margin-top: 40px;
+      box-shadow: 0 -4px 8px rgba(0,0,0,0.2);
+    }
+    footer p {
+      margin: 5px 0;
     }
   </style>
 </head>
@@ -108,7 +148,7 @@
 
   <header>
     <h1>Programación Numérica</h1>
-    <p>Pilar Lizet Quenallata Ramos - UNA Puno</p>
+    <p><strong>Pilar Lizet Quenallata Ramos</strong> - UNA Puno</p>
     <p>Facultad de Ingeniería Estadística e Informática</p>
   </header>
 
@@ -120,25 +160,25 @@
 
   <section class="hero">
     <h2>Bienvenida al sitio web del curso de Programación Numérica</h2>
-    <p>Aquí encontrarás teoría, ejercicios y proyectos interactivos.</p>
+    <p>Aquí encontrarás teoría, ejercicios y proyectos interactivos para fortalecer tu aprendizaje.</p>
   </section>
 
   <section id="temas" class="cards">
     <div class="card">
       <h3>Métodos de Bisección</h3>
-      <p>Aprende a encontrar raíces de ecuaciones mediante intervalos sucesivos.</p>
+      <p>Encuentra raíces de ecuaciones aplicando intervalos sucesivos.</p>
     </div>
     <div class="card">
       <h3>Método de Newton-Raphson</h3>
-      <p>Resuelve ecuaciones no lineales con aproximaciones iterativas.</p>
+      <p>Resuelve ecuaciones no lineales con aproximaciones iterativas rápidas.</p>
     </div>
     <div class="card">
       <h3>Sistemas de Ecuaciones</h3>
-      <p>Estudia métodos como Gauss-Seidel y Jacobi.</p>
+      <p>Aplica métodos como Gauss-Seidel y Jacobi para sistemas lineales.</p>
     </div>
     <div class="card">
       <h3>Ecuaciones Diferenciales</h3>
-      <p>Implementa métodos de Euler y Runge-Kutta.</p>
+      <p>Implementa métodos numéricos como Euler y Runge-Kutta.</p>
     </div>
   </section>
 
@@ -149,12 +189,13 @@
     <input type="number" id="b" placeholder="b">
     <input type="number" id="c" placeholder="c">
     <input type="number" id="x" placeholder="x">
+    <br><br>
     <button onclick="calcular()">Calcular</button>
     <p id="resultado"></p>
   </section>
 
   <footer id="contacto">
-    <p>&copy; 2025 - Pilar Lizet Quenallata Ramos | UNA Puno</p>
+    <p>&copy; 2025 - <strong>Pilar Lizet Quenallata Ramos</strong> | Universidad Nacional del Altiplano Puno</p>
     <p>Facultad de Ingeniería Estadística e Informática</p>
   </footer>
 
@@ -166,7 +207,7 @@
       let x = parseFloat(document.getElementById('x').value);
 
       if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(x)) {
-        document.getElementById('resultado').innerText = "⚠️ Por favor ingrese todos los valores.";
+        document.getElementById('resultado').innerText = "⚠️ Por favor, ingrese todos los valores.";
         return;
       }
 
